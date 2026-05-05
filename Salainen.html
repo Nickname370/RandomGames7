@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Salainen sivu</title>
+<style>
+body {
+  font-family: Arial;  
+  text-align: center;
+  background: #222;
+  color: white;
+}
+button {
+  padding: 10px 15px;
+  margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<script>
+let correctCode = "156178"; 
+
+let userCode = prompt("Syötä salainen koodi:");
+
+if(userCode === null || userCode !== correctCode){
+  alert("Pääsy estetty!");
+  window.location.href = "index.html";
+}
+</script>
+
+<h1>Tämä on salainen sivu!</h1>
+<h2>Tällä sivulla kerron Pelivalikon salaisuuksia.</h2>
+
+<p>Tiesitkö että joissain peleissä on huijauskoodeja?</p>
+<a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank">Pelivalikon salaisuudet</a>
+<p>Yläpuolella linkki Youtube videoon jossa näytetään kaikki huijauskoodit.</p>
+
+
+  <a href="tarinapeli.html">
+    <button class="valikko" style="transition: all 0.3s ease; position:absolute; top:250px; right:510px; padding:10px 14px; font-size:16px; cursor:pointer;">Tästä pääsee salaiseen peliin ➡️</button>
+  </a>
+  
+  <a href="Koodi.html">
+    <button class="valikko" style="transition: all 0.3s ease; position:absolute; top:300px; right:490px; padding:10px 14px; font-size:16px; cursor:pointer;">Tästä pääsee Pelivalikon kääntäjään ➡️</button>
+  </a>
+
+<br>
+<br>
+<br>
+
+  <a href="index.html">
+    <button class="valikko" style="transition: all 0.3s ease; position:absolute; top:550px; right:530px; padding:10px 14px; font-size:16px; cursor:pointer;">⬅️ Takaisin Pelivalikkoon</button>
+  </a>
+
+</body>
+</html>

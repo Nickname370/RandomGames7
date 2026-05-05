@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="UTF-8" />
+<title>Ruudukko peli</title>
+<style>
+  body {
+    margin: 0;
+    background: #111;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+
+  canvas {
+    background: #222;
+  }
+</style>
+</head>
+<body>
+
+<canvas id="game"></canvas>
+
+<script>
+const canvas = document.getElementById("game");
+const ctx = canvas.getContext("2d");
+
+const tileSize = 40;
+
+// kartta: 0 = lattia, 1 = seinä
+const map = [
+  [1,1,1,1,1,1,1,1,1,1],
+  [1,0,0,0,0,0,0,0,0,1],
+  [1,0,1,1,0,1,1,0,0,1],
+  [1,0,1,0,0,0,1,0,0,1],
+  [1,0,1,0,1,0,1,0,0,1],
+  [1,0,0,0,1,0,0,0,0,1],
+  [1,0,1,0,0,0,1,1,0,1],
+  [1,0,1,0,1,0,0,0,0,1],
+  [1,0,0,0,0,0,0,0,0,1],
+  [1,1,1,1,1,1,1,1,1,1],
+];
+
+canvas.width = map[0].length * tileSize;
+canvas.height = map.length * tileSize;
+
+// pelaaja
+let player = {
+  x: 1,
+  y: 1
+};
+
+// piirrä kartta
+function drawMap() {
+  for (let y = 0; y < map.length; y++) {
+    for (let x = 0; x < map[y].length; x++) {
+      if (map[y][x] === 1) {
+        ctx.fillStyle = "#555"; // seinä
+      } else {
+        ctx.fillStyle = "#2a2a2a"; // lattia
+      }
+
+      ctx.fillRect(x * tileSize, y * tileSize, tileSize, tileSize);
+    }
+  }
+}
+
+// piirrä pelaaja
+function drawPlayer() {
+  ctx.fillStyle = "deepskyblue";
+  ctx.fillRect(
+    player.x * tileSize + 8,
+    player.y * tileSize + 8,
+    tileSize - 16,
+    tileSize - 16
+  );
+}
+
+// tarkista voiko liikkua
+function canMove(x, y) {
+  return map[y] && map[y][x] === 0;
+}
+
+// liikkuminen
+window.addEventListener("keydown", (e) => {
+  let nx = player.x;
+  let ny = player.y;
+
+  if (e.key === "ArrowUp") ny--;
+  if (e.key === "ArrowDown") ny++;
+  if (e.key === "ArrowLeft") nx--;
+  if (e.key === "ArrowRight") nx++;
+
+  if (canMove(nx, ny)) {
+    player.x = nx;
+    player.y = ny;
+  }
+});
+
+// peli loop
+function loop() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  drawMap();
+  drawPlayer();
+
+  requestAnimationFrame(loop);
+}
+
+loop();
+</script>
+
+</body>
+</html>
